@@ -39,6 +39,15 @@ def main():
     # Write exactly one line to /output/entry.txt (UTF-8, no trailing newline).
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(entry)
+    # The grader collects /output as another user, so leave the file
+    # readable by everyone (a file left 0600 fails collection).
+    os.chmod("/output/entry.txt", 0o644)
+    # Read it back and confirm what was written is exactly the entry.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != entry:
+        print("error: /output/entry.txt does not match the entry", file=sys.stderr)
+        return 1
     print(entry)
     return 0
 
